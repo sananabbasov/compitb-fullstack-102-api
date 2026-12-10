@@ -38,7 +38,7 @@ public class BrandServiceImpl implements BrandService {
     @Override
     public ApiResponse createNewBrand(BrandCreateDTO createDTO) {
         try {
-            Brand findBrand = brandRepository.findByNameInIgnoreCase(createDTO.getName());
+            Brand findBrand = brandRepository.findByNameIgnoreCase(createDTO.getName());
 
             if (findBrand != null){
                 return new ApiResponse(false, "This brand already exist");
@@ -68,17 +68,21 @@ public class BrandServiceImpl implements BrandService {
     }
 
     @Override
-    public BrandUpdateDTO updateBrand(Long id, BrandUpdateDTO updateDTO) {
-        Brand findBrand = brandRepository.findById(id).orElseThrow();
-        if (findBrand != null){
+    public ApiResponse updateBrand(Long id, BrandUpdateDTO updateDTO) {
+       try {
+           Brand findBrand = brandRepository.findById(id).orElseThrow();
+           if (findBrand == null){
+                return new ApiResponse(false, "Brand with id" + id + " not found");
+           }
 
-            findBrand.setName(updateDTO.getName());
-            findBrand.setDescription(updateDTO.getDescription());
+           findBrand.setName(updateDTO.getName());
+           findBrand.setDescription(updateDTO.getDescription());
 
-            brandRepository.save(findBrand);
-            return updateDTO;
-        }
-        return null;
+           brandRepository.save(findBrand);
+           return new ApiResponse(true, "Brand updated successfully.");
+       }catch (Exception e){
+           return new ApiResponse(false, e.getMessage());
+       }
     }
 
     @Override

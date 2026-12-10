@@ -12,6 +12,6 @@ public interface BrandService {
     List<BrandHomeDTO> getHomeBrands();
     ApiResponse createNewBrand(BrandCreateDTO createDTO);
     BrandUpdateDTO getUpdatedBrand(Long id);
-    BrandUpdateDTO updateBrand(Long id, BrandUpdateDTO updateDTO);
+    ApiResponse updateBrand(Long id, BrandUpdateDTO updateDTO);
     ApiResponse deleteBrand(Long id);
 }
