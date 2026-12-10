@@ -4,6 +4,8 @@ import az.itbrains.compitb.dtos.brand.BrandCreateDTO;
 import az.itbrains.compitb.dtos.brand.BrandHomeDTO;
 import az.itbrains.compitb.dtos.brand.BrandUpdateDTO;
 import az.itbrains.compitb.models.Brand;
+import az.itbrains.compitb.payloads.ApiPayload;
+import az.itbrains.compitb.payloads.ApiResponse;
 import az.itbrains.compitb.repositories.BrandRepository;
 import az.itbrains.compitb.services.BrandService;
 import lombok.RequiredArgsConstructor;
@@ -34,17 +36,24 @@ public class BrandServiceImpl implements BrandService {
     }
 
     @Override
-    public BrandCreateDTO createNewBrand(BrandCreateDTO createDTO) {
+    public ApiResponse createNewBrand(BrandCreateDTO createDTO) {
+        try {
+            Brand findBrand = brandRepository.findByNameInIgnoreCase(createDTO.getName());
 
-        Brand findBrand = brandRepository.findByNameInIgnoreCase(createDTO.getName());
-        if (findBrand == null){
-            Brand brand = new Brand();
-            brand.setName(createDTO.getName());
-            brand.setDescription(createDTO.getDescription());
-            brandRepository.save(brand);
-            return createDTO;
+            if (findBrand != null){
+                return new ApiResponse(false, "This brand already exist");
+            }
+
+                Brand brand = new Brand();
+                brand.setName(createDTO.getName());
+                brand.setDescription(createDTO.getDescription());
+                brandRepository.save(brand);
+                return new ApiResponse(true, "Brand created successfully");
+
+        }catch (Exception error){
+            return  new ApiResponse(false, error.getMessage());
         }
-        return null;
+
     }
 
     @Override
@@ -73,7 +82,12 @@ public class BrandServiceImpl implements BrandService {
     }
 
     @Override
-    public void deleteBrand(Long id) {
-        brandRepository.deleteById(id);
+    public ApiResponse deleteBrand(Long id) {
+        try {
+            brandRepository.deleteById(id);
+            return new ApiResponse(true, "Brand deleted successfully.");
+        }catch (Exception e){
+            return new ApiResponse(false, e.getMessage());
+        }
     }
 }
