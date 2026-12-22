@@ -20,7 +20,7 @@ public class CategoryController {
     private final CategoryService categoryService;
 
 
-    @GetMapping("/create")
+    @PostMapping("/create")
     public ResponseEntity<ApiResponse> create(@RequestBody CategoryCreateDTO createDTO){
 
         ApiResponse result = categoryService.createCategory(createDTO);

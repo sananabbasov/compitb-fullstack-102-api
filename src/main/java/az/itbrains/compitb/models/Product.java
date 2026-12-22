@@ -48,8 +48,17 @@ public class Product {
     @ManyToOne
     Brand brand;
 
+    @Column(columnDefinition = "boolean default false")
+    boolean delete;
+
+    @Column(columnDefinition = "boolean default false")
+    boolean featured;
+
 
     @ManyToMany
     List<Category> categories = new ArrayList<>();
+
+    @OneToMany(mappedBy = "productPhoto")
+    List<ProductPhoto> productPhotos = new ArrayList<>();
 
 }
