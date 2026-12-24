@@ -19,7 +19,7 @@ public interface ProductService {
 
     ApiPayload<List<ProductTrendDTO>> getTrendProducts();
 
-    ApiPayload<ProductTrendDTO> getUpdatedProduct(Long id);
+    ApiPayload<ProductUpdateDTO> getUpdatedProduct(Long id);
 
     ApiResponse updateProduct(Long id, ProductUpdateDTO productUpdateDTO);
 

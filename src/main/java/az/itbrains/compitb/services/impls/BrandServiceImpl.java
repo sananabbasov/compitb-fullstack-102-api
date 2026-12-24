@@ -3,6 +3,7 @@ package az.itbrains.compitb.services.impls;
 import az.itbrains.compitb.dtos.brand.BrandCreateDTO;
 import az.itbrains.compitb.dtos.brand.BrandHomeDTO;
 import az.itbrains.compitb.dtos.brand.BrandUpdateDTO;
+import az.itbrains.compitb.exceptions.ResourceNotFoundException;
 import az.itbrains.compitb.models.Brand;
 import az.itbrains.compitb.payloads.ApiPayload;
 import az.itbrains.compitb.payloads.ApiResponse;
@@ -93,5 +94,11 @@ public class BrandServiceImpl implements BrandService {
         }catch (Exception e){
             return new ApiResponse(false, e.getMessage());
         }
+    }
+
+    @Override
+    public Brand findBrandById(Long brandId) {
+            Brand brand = brandRepository.findById(brandId).orElseThrow(()-> new ResourceNotFoundException("Brand", brandId));
+            return brand;
     }
 }

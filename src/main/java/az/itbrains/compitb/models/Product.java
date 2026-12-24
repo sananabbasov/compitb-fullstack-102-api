@@ -36,13 +36,13 @@ public class Product {
     @Column(precision = 10, scale =  2, nullable = false)
     BigDecimal discountPrice;
 
-    @Column(columnDefinition = "boolean default false")
-    boolean isNew;
+//    @Column(columnDefinition = "boolean default false")
+//    boolean isNew;
 
     @Column(columnDefinition = "int default 0")
     int quantity;
 
-    @Column(length = 13, nullable = false)
+    @Column(length = 13, nullable = false, unique = true)
     String barcode;
 
     @ManyToOne
@@ -54,11 +54,14 @@ public class Product {
     @Column(columnDefinition = "boolean default false")
     boolean featured;
 
+    @Column(columnDefinition = "boolean default false")
+    boolean trend;
+
 
     @ManyToMany
     List<Category> categories = new ArrayList<>();
 
-    @OneToMany(mappedBy = "productPhoto")
+    @OneToMany(mappedBy = "product")
     List<ProductPhoto> productPhotos = new ArrayList<>();
 
 }

@@ -58,8 +58,8 @@ public class ProductController {
     }
 
     @GetMapping("/update/{id}")
-    public ResponseEntity<ApiPayload<ProductTrendDTO>> update(@PathVariable Long id){
-        ApiPayload<ProductTrendDTO> payload = productService.getUpdatedProduct(id);
+    public ResponseEntity<ApiPayload<ProductUpdateDTO>> update(@PathVariable Long id){
+        ApiPayload<ProductUpdateDTO> payload = productService.getUpdatedProduct(id);
         return new ResponseEntity<>(payload, HttpStatus.OK);
     }
 
